@@ -521,6 +521,32 @@
             border-radius: 4px;
         }
 
+        /* --- MINI MUSA GALLERY SPECIFIC LARGE & DYNAMIC STYLES --- */
+        .mini-musa-gallery-track .carousel-slide {
+            flex: 0 0 100% !important; /* ~8-10x larger width than default 12.5% */
+            padding: 0 1rem;
+        }
+        .mini-musa-gallery-track .equipment-card {
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            border: none;
+        }
+        .mini-musa-gallery-track .equipment-card img {
+            aspect-ratio: 16 / 9 !important; /* Dynamic, cinematic widescreen ratio */
+            max-height: 65vh !important; /* Prevents extreme height on large monitors while staying dynamic */
+            width: 100% !important;
+            object-fit: cover !important;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        }
+        .mini-musa-gallery-track .equipment-card:hover img {
+            transform: scale(1.03) !important; /* Subtle dynamic zoom on hover */
+        }
+        .mini-musa-gallery-track .equipment-name {
+            font-size: 1rem !important;
+            padding: 1rem 0.5rem !important;
+            letter-spacing: 0.05em;
+        }
+
         /* --- LIGHTBOX STYLES --- */
         .lightbox {
             position: fixed;
@@ -782,6 +808,11 @@
                 opacity: 1;
                 transform: translateY(0);
             }
+            
+            /* Responsive adjustment for MINI MUSA large gallery */
+            .mini-musa-gallery-track .equipment-card img {
+                max-height: 50vh !important;
+            }
         }
 
         @media (max-width: 600px) {
@@ -798,6 +829,10 @@
             .hours-grid { grid-template-columns: repeat(3, 1fr); }
             .footer-map { width: 100%; max-width: 320px; }
             .studio-selection-grid { grid-template-columns: 1fr; }
+            
+            .mini-musa-gallery-track .equipment-card img {
+                max-height: 40vh !important;
+            }
         }
     </style>
 </head>
@@ -1370,14 +1405,18 @@
                 
                 let currentIndex = 0;
 
-                function getSlidesPerView() {
+                // Updated to accept track element to isolate MINI MUSA gallery behavior
+                function getSlidesPerView(currentTrack) {
+                    if (currentTrack && currentTrack.classList.contains('mini-musa-gallery-track')) {
+                        return 1; // 1 large dynamic slide per view for MINI MUSA
+                    }
                     if (window.innerWidth <= 600) return 2;
                     if (window.innerWidth <= 900) return 4;
                     return 8;
                 }
 
                 function updateCarousel() {
-                    const slidesPerView = getSlidesPerView();
+                    const slidesPerView = getSlidesPerView(track);
                     const slideWidth = slides[0].getBoundingClientRect().width;
                     track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
                     
@@ -1404,7 +1443,7 @@
                 }
 
                 nextBtn.addEventListener('click', () => {
-                    const slidesPerView = getSlidesPerView();
+                    const slidesPerView = getSlidesPerView(track);
                     if (currentIndex < slides.length - slidesPerView) {
                         currentIndex++;
                         updateCarousel();
@@ -1427,7 +1466,7 @@
 
                 track.addEventListener('touchend', e => {
                     touchEndX = e.changedTouches[0].screenX;
-                    const slidesPerView = getSlidesPerView();
+                    const slidesPerView = getSlidesPerView(track);
                     if (touchEndX < touchStartX - 50) {
                         if (currentIndex < slides.length - slidesPerView) {
                             currentIndex++;
