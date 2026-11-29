@@ -528,18 +528,18 @@
             position: relative;
             max-width: 100%;
             margin: 5rem auto 0;
-            padding: 0 2rem; /* Հավասարաչափ բացատներ ձախ և աջ */
+            padding: 0 2rem;
         }
 
         .mini-musa-carousel-container .carousel-track-container {
             overflow: hidden;
-            border-radius: 12px; /* Շատ թեթև կլորացված անկյուններ */
+            border-radius: 12px;
             padding: 0;
         }
 
         .mini-musa-gallery-track {
             display: flex;
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); /* Սահուն transition animation */
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
             list-style: none;
             margin: 0;
             padding: 0;
@@ -564,14 +564,13 @@
         .mini-musa-gallery-track .equipment-card img {
             width: 100%;
             height: 100%;
-            aspect-ratio: 16 / 9; /* Landscape orientation desktop */
-            object-fit: cover; /* Ամբողջությամբ լրացնում է կոնտեյները */
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
             display: block;
             border-radius: 12px;
             transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Mobile: 4:5 հարաբերակցություն, ինչպես պահանջված է */
         @media (max-width: 768px) {
             .mini-musa-gallery-track .equipment-card img {
                 aspect-ratio: 4 / 5;
@@ -581,7 +580,6 @@
             }
         }
 
-        /* Նուրբ, բարակ սլաքներ առանց մեծ կոճակների կամ ֆոնի */
         .mini-musa-carousel-container .carousel-btn {
             position: absolute;
             top: 50%;
@@ -592,7 +590,7 @@
             height: auto;
             font-size: 3rem;
             font-weight: 300;
-            color: rgba(255, 255, 255, 0.85); /* Բաց գույն */
+            color: rgba(255, 255, 255, 0.85);
             cursor: pointer;
             z-index: 10;
             display: flex;
@@ -622,7 +620,6 @@
             .mini-musa-carousel-container .next-btn { right: 0.5rem; }
         }
 
-        /* Փոքր շրջանաձև pagination dots */
         .mini-musa-carousel-container .carousel-dots {
             display: flex;
             justify-content: center;
@@ -788,16 +785,15 @@
         section.content-section { padding: 6rem 0; }
         section.content-section.alt-bg { background-color: var(--bg-cream); }
 
-        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-        .about-img-wrapper { overflow: hidden; }
-        .about-img { width: 100%; height: 550px; object-fit: cover; transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1); }
-        .about-img-wrapper:hover .about-img { transform: scale(1.03); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: stretch; }
+        .about-img-wrapper { overflow: hidden; border-radius: 16px; }
+        .about-img { width: 100%; height: 100%; min-height: 450px; object-fit: cover; transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1); }
 
         .rooms-container { display: flex; flex-direction: column; gap: 6rem; }
         .room-item { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
         .room-item.reverse .room-img-wrapper { grid-column: 2; }
         .room-item.reverse .room-text { grid-column: 1; }
-        .room-img-wrapper { overflow: hidden; }
+        .room-img-wrapper { overflow: hidden; border-radius: 16px; }
         .room-img { width: 100%; aspect-ratio: 4/5; object-fit: cover; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
         .room-img-wrapper:hover .room-img { transform: scale(1.04); }
 
@@ -876,7 +872,7 @@
             .room-item { display: flex; flex-direction: column; }
             .room-item .room-img-wrapper { order: 1; }
             .room-item .room-text { order: 2; }
-            .about-img { height: 400px; }
+            .about-img { min-height: 350px; height: auto; aspect-ratio: 4/5; }
             .room-img { aspect-ratio: 3/4; }
             .hero { background-position: center 30%; }
             .btn { width: 100%; }
@@ -915,7 +911,6 @@
             .heading-solens { font-size: 2.8rem; }
             .container { padding: 0 1.2rem; }
             .mobile-nav-link { font-size: 1.1rem; }
-            .about-img { height: 300px; }
             .hours-grid { grid-template-columns: repeat(3, 1fr); }
             .footer-map { width: 100%; max-width: 320px; }
             .studio-selection-grid { grid-template-columns: 1fr; }
@@ -1036,7 +1031,7 @@
                         </div>
 
                         <div class="studio-square-card" onclick="navigateTo('studio-mini-musa')">
-                            <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/kids.jpg?v=1790424277" alt="Mini Musa Studio" loading="lazy" decoding="async">
+                            <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/7d90484e-caca-4316-80fa-a03234bcdffa.jpg?v=1795945664" alt="Mini Musa Studio" loading="lazy" decoding="async">
                             <div class="studio-card-overlay">
                                 <div class="studio-card-title">MINI MUSA</div>
                                 <div class="studio-card-price">
@@ -1139,7 +1134,7 @@
                         </div>
 
                         <div class="studio-square-card" onclick="navigateTo('studio-mini-musa')">
-                            <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/kids.jpg?v=1790424277" alt="Mini Musa Studio" loading="lazy" decoding="async">
+                            <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/7d90484e-caca-4316-80fa-a03234bcdffa.jpg?v=1795945664" alt="Mini Musa Studio" loading="lazy" decoding="async">
                             <div class="studio-card-overlay">
                                 <div class="studio-card-title">MINI MUSA</div>
                                 <div class="studio-card-price">
@@ -1214,7 +1209,7 @@
                     
                     <div class="about-grid" style="margin-top: 3rem;">
                         <div class="about-img-wrapper">
-                            <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/b2e7ed6d-e401-4209-9ea7-194aac1b5c2d.jpg?v=1795945649" alt="Mini Musa Studio" class="about-img" loading="lazy" decoding="async">
+                            <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/7d90484e-caca-4316-80fa-a03234bcdffa.jpg?v=1795945664" alt="Mini Musa Studio" class="about-img" loading="lazy" decoding="async">
                         </div>
                         <div class="about-text">
                             <p>
