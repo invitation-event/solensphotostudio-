@@ -199,6 +199,8 @@
             font-weight: 600;
         }
 
+        .rules-list { max-width: 700px; margin: 0 auto; list-style: none; counter-reset: rule-counter; padding: 4rem 0; }
+        .rules-list li { position: relative; padding-left: 3.5rem; margin-bottom: 2rem; }
         .rules-list li::before {
             counter-increment: rule-counter;
             content: counter(rule-counter, decimal-leading-zero);
@@ -326,7 +328,7 @@
             color: var(--text-heading);
         }
 
-        /* --- STUDIO SQUARE CARD GRID (New Layout) --- */
+        /* --- STUDIO SQUARE CARD GRID --- */
         .studio-grid-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -418,7 +420,7 @@
             transform: translateY(0);
         }
 
-        /* --- CAROUSEL STYLES --- */
+        /* --- CAROUSEL STYLES (General) --- */
         .carousel-container {
             position: relative;
             max-width: 1200px;
@@ -522,29 +524,126 @@
         }
 
         /* --- MINI MUSA GALLERY SPECIFIC LARGE & DYNAMIC STYLES --- */
+        .mini-musa-carousel-container {
+            position: relative;
+            max-width: 100%;
+            margin: 5rem auto 0;
+            padding: 0 2rem; /* Հավասարաչափ բացատներ ձախ և աջ */
+        }
+
+        .mini-musa-carousel-container .carousel-track-container {
+            overflow: hidden;
+            border-radius: 12px; /* Շատ թեթև կլորացված անկյուններ */
+            padding: 0;
+        }
+
+        .mini-musa-gallery-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); /* Սահուն transition animation */
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            will-change: transform;
+        }
+
         .mini-musa-gallery-track .carousel-slide {
-            flex: 0 0 100% !important; /* ~8-10x larger width than default 12.5% */
-            padding: 0 1rem;
+            flex: 0 0 100%;
+            padding: 0;
+            box-sizing: border-box;
         }
+
         .mini-musa-gallery-track .equipment-card {
-            border-radius: 16px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            overflow: hidden;
             border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            background: transparent;
+            cursor: zoom-in;
         }
+
         .mini-musa-gallery-track .equipment-card img {
-            aspect-ratio: 16 / 9 !important; /* Dynamic, cinematic widescreen ratio */
-            max-height: 65vh !important; /* Prevents extreme height on large monitors while staying dynamic */
-            width: 100% !important;
-            object-fit: cover !important;
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 16 / 9; /* Landscape orientation desktop */
+            object-fit: cover; /* Ամբողջությամբ լրացնում է կոնտեյները */
+            display: block;
+            border-radius: 12px;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .mini-musa-gallery-track .equipment-card:hover img {
-            transform: scale(1.03) !important; /* Subtle dynamic zoom on hover */
+
+        /* Mobile: 4:5 հարաբերակցություն, ինչպես պահանջված է */
+        @media (max-width: 768px) {
+            .mini-musa-gallery-track .equipment-card img {
+                aspect-ratio: 4 / 5;
+            }
+            .mini-musa-carousel-container {
+                padding: 0 1rem;
+            }
         }
-        .mini-musa-gallery-track .equipment-name {
-            font-size: 1rem !important;
-            padding: 1rem 0.5rem !important;
-            letter-spacing: 0.05em;
+
+        /* Նուրբ, բարակ սլաքներ առանց մեծ կոճակների կամ ֆոնի */
+        .mini-musa-carousel-container .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            width: auto;
+            height: auto;
+            font-size: 3rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.85); /* Բաց գույն */
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: none;
+            padding: 0 1rem;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            line-height: 1;
+        }
+
+        .mini-musa-carousel-container .carousel-btn:hover {
+            color: #ffffff;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.6);
+        }
+
+        .mini-musa-carousel-container .prev-btn { left: 1.5rem; }
+        .mini-musa-carousel-container .next-btn { right: 1.5rem; }
+
+        @media (max-width: 768px) {
+            .mini-musa-carousel-container .carousel-btn {
+                font-size: 2.5rem;
+                padding: 0 0.5rem;
+            }
+            .mini-musa-carousel-container .prev-btn { left: 0.5rem; }
+            .mini-musa-carousel-container .next-btn { right: 0.5rem; }
+        }
+
+        /* Փոքր շրջանաձև pagination dots */
+        .mini-musa-carousel-container .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1.5rem;
+        }
+
+        .mini-musa-carousel-container .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.2);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+
+        .mini-musa-carousel-container .carousel-dot.active {
+            background: var(--text-heading);
+            transform: scale(1.2);
         }
 
         /* --- LIGHTBOX STYLES --- */
@@ -629,7 +728,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* HEADER: Narrower width via increased padding */
+        /* HEADER */
         header {
             position: fixed;
             top: 0; left: 0; width: 100%; height: var(--header-height);
@@ -702,9 +801,6 @@
         .room-img { width: 100%; aspect-ratio: 4/5; object-fit: cover; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
         .room-img-wrapper:hover .room-img { transform: scale(1.04); }
 
-        .rules-list { max-width: 700px; margin: 0 auto; list-style: none; counter-reset: rule-counter; padding: 4rem 0; }
-        .rules-list li { position: relative; padding-left: 3.5rem; margin-bottom: 2rem; }
-
         .booking-section { text-align: center; background-color: var(--bg-book) !important; min-height: 100vh; }
         .booking-form { max-width: 500px; margin: 3rem auto 0; display: grid; gap: 2.5rem; text-align: left; }
         .form-group textarea { resize: vertical; min-height: 120px; }
@@ -719,14 +815,13 @@
         .btn-accent { border-color: var(--text); }
         .btn-accent:hover { background: var(--accent); border-color: var(--accent); color: var(--text); }
 
-        /* FOOTER: Kept in original beige color */
+        /* FOOTER */
         footer { background-color: #f5ebe0; color: var(--text-muted); padding: 5rem 0 3rem; text-align: center; border-top: 1px solid var(--divider); }
         .footer-logo-lockup { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 2.5rem; text-decoration: none; }
         .footer-menu { display: flex; justify-content: center; gap: 2.5rem; margin-bottom: 3.5rem; flex-wrap: wrap; }
         .footer-link { text-decoration: none; transition: var(--transition); padding: 0.5rem; }
         .footer-link:hover { color: var(--text); }
         
-        /* Footer Contact & Map Layout */
         .contact-wrapper {
             display: flex;
             align-items: center;
@@ -808,11 +903,6 @@
                 opacity: 1;
                 transform: translateY(0);
             }
-            
-            /* Responsive adjustment for MINI MUSA large gallery */
-            .mini-musa-gallery-track .equipment-card img {
-                max-height: 50vh !important;
-            }
         }
 
         @media (max-width: 600px) {
@@ -829,10 +919,6 @@
             .hours-grid { grid-template-columns: repeat(3, 1fr); }
             .footer-map { width: 100%; max-width: 320px; }
             .studio-selection-grid { grid-template-columns: 1fr; }
-            
-            .mini-musa-gallery-track .equipment-card img {
-                max-height: 40vh !important;
-            }
         }
     </style>
 </head>
@@ -934,7 +1020,6 @@
                     <div class="divider"></div>
                     
                     <div class="studio-grid-container">
-                        <!-- MUSA Card -->
                         <div class="studio-square-card" onclick="navigateTo('studio-musa')">
                             <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Musa Studio" loading="lazy" decoding="async">
                             <div class="studio-card-overlay">
@@ -950,7 +1035,6 @@
                             </div>
                         </div>
 
-                        <!-- MINI MUSA Card -->
                         <div class="studio-square-card" onclick="navigateTo('studio-mini-musa')">
                             <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/kids.jpg?v=1790424277" alt="Mini Musa Studio" loading="lazy" decoding="async">
                             <div class="studio-card-overlay">
@@ -969,7 +1053,6 @@
                 </div>
             </section>
 
-            <!-- EQUIPMENT CAROUSEL ON HOME PAGE -->
             <section class="content-section">
                 <div class="container">
                     <h4><span lang="en">Our Equipment</span><span lang="hy">Մեր Տեխնիկան</span></h4>
@@ -1031,7 +1114,7 @@
             </section>
         </div>
 
-        <!-- STUDIOS PAGE (Selection Grid) -->
+        <!-- STUDIOS PAGE -->
         <div id="view-studios" class="page-view">
             <section class="content-section">
                 <div class="container">
@@ -1040,7 +1123,6 @@
                     <div class="divider"></div>
                     
                     <div class="studio-grid-container">
-                        <!-- MUSA Card -->
                         <div class="studio-square-card" onclick="navigateTo('studio-musa')">
                             <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Musa Studio" loading="lazy" decoding="async">
                             <div class="studio-card-overlay">
@@ -1056,7 +1138,6 @@
                             </div>
                         </div>
 
-                        <!-- MINI MUSA Card -->
                         <div class="studio-square-card" onclick="navigateTo('studio-mini-musa')">
                             <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/kids.jpg?v=1790424277" alt="Mini Musa Studio" loading="lazy" decoding="async">
                             <div class="studio-card-overlay">
@@ -1159,8 +1240,8 @@
                         </div>
                     </div>
 
-                    <!-- NEW MINI MUSA GALLERY CAROUSEL -->
-                    <div class="carousel-container" style="margin-top: 5rem;">
+                    <!-- NEW MINI MUSA GALLERY CAROUSEL (Updated Structure) -->
+                    <div class="carousel-container mini-musa-carousel-container">
                         <button class="carousel-btn prev-btn" aria-label="Previous">‹</button>
                         <div class="carousel-track-container">
                             <ul class="carousel-track mini-musa-gallery-track">
@@ -1260,7 +1341,6 @@
                             <input id="customerPhone" type="tel" placeholder="+374 " required autocomplete="tel">
                         </div>
                         
-                        <!-- UPDATED: Studio Selection as Visible Cards -->
                         <div class="form-group">
                             <label><span lang="en">Choose Studio</span><span lang="hy">Ընտրեք սրահը</span></label>
                             <div class="studio-selection-grid">
@@ -1398,17 +1478,19 @@
         function initCarousels() {
             document.querySelectorAll('.carousel-container').forEach(container => {
                 const track = container.querySelector('.carousel-track');
+                if (!track) return;
                 const slides = Array.from(track.children);
                 const nextBtn = container.querySelector('.next-btn');
                 const prevBtn = container.querySelector('.prev-btn');
                 const dotsNav = container.querySelector('.carousel-dots');
                 
                 let currentIndex = 0;
+                let autoplayInterval = null;
+                const isMiniMusa = track.classList.contains('mini-musa-gallery-track');
 
-                // Updated to accept track element to isolate MINI MUSA gallery behavior
                 function getSlidesPerView(currentTrack) {
                     if (currentTrack && currentTrack.classList.contains('mini-musa-gallery-track')) {
-                        return 1; // 1 large dynamic slide per view for MINI MUSA
+                        return 1;
                     }
                     if (window.innerWidth <= 600) return 2;
                     if (window.innerWidth <= 900) return 4;
@@ -1421,47 +1503,96 @@
                     track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
                     
                     const pages = Math.ceil(slides.length / slidesPerView);
-                    dotsNav.innerHTML = '';
-                    for (let i = 0; i < pages; i++) {
-                        const dot = document.createElement('button');
-                        dot.classList.add('carousel-dot');
-                        if (i === Math.floor(currentIndex / slidesPerView)) dot.classList.add('active');
-                        dot.addEventListener('click', () => {
-                            currentIndex = i * slidesPerView;
-                            if (currentIndex > slides.length - slidesPerView) {
-                                currentIndex = slides.length - slidesPerView;
-                            }
-                            updateCarousel();
-                        });
-                        dotsNav.appendChild(dot);
+                    if (dotsNav) {
+                        dotsNav.innerHTML = '';
+                        for (let i = 0; i < pages; i++) {
+                            const dot = document.createElement('button');
+                            dot.classList.add('carousel-dot');
+                            if (i === Math.floor(currentIndex / slidesPerView)) dot.classList.add('active');
+                            dot.addEventListener('click', () => {
+                                currentIndex = i * slidesPerView;
+                                if (currentIndex > slides.length - slidesPerView) {
+                                    currentIndex = slides.length - slidesPerView;
+                                }
+                                updateCarousel();
+                                if (isMiniMusa) resetAutoplay();
+                            });
+                            dotsNav.appendChild(dot);
+                        }
                     }
                     
-                    prevBtn.style.opacity = currentIndex === 0 ? '0.3' : '1';
-                    prevBtn.style.pointerEvents = currentIndex === 0 ? 'none' : 'auto';
-                    nextBtn.style.opacity = currentIndex >= slides.length - slidesPerView ? '0.3' : '1';
-                    nextBtn.style.pointerEvents = currentIndex >= slides.length - slidesPerView ? 'none' : 'auto';
+                    if (prevBtn) {
+                        prevBtn.style.opacity = currentIndex === 0 ? '0.3' : '0.9';
+                        prevBtn.style.pointerEvents = currentIndex === 0 ? 'none' : 'auto';
+                    }
+                    if (nextBtn) {
+                        nextBtn.style.opacity = currentIndex >= slides.length - slidesPerView ? '0.3' : '0.9';
+                        nextBtn.style.pointerEvents = currentIndex >= slides.length - slidesPerView ? 'none' : 'auto';
+                    }
                 }
 
-                nextBtn.addEventListener('click', () => {
+                function nextSlide() {
                     const slidesPerView = getSlidesPerView(track);
                     if (currentIndex < slides.length - slidesPerView) {
                         currentIndex++;
-                        updateCarousel();
+                    } else {
+                        currentIndex = 0; // Loop back to start for autoplay
                     }
-                });
+                    updateCarousel();
+                }
 
-                prevBtn.addEventListener('click', () => {
+                function prevSlide() {
                     if (currentIndex > 0) {
                         currentIndex--;
-                        updateCarousel();
+                    } else {
+                        currentIndex = slides.length - getSlidesPerView(track); // Loop to end
                     }
-                });
+                    updateCarousel();
+                }
+
+                if (nextBtn) {
+                    nextBtn.addEventListener('click', () => {
+                        nextSlide();
+                        if (isMiniMusa) resetAutoplay();
+                    });
+                }
+
+                if (prevBtn) {
+                    prevBtn.addEventListener('click', () => {
+                        prevSlide();
+                        if (isMiniMusa) resetAutoplay();
+                    });
+                }
+
+                // Autoplay specifically for Mini Musa Gallery
+                if (isMiniMusa) {
+                    function startAutoplay() {
+                        autoplayInterval = setInterval(nextSlide, 4500); // 4.5 seconds
+                    }
+                    function stopAutoplay() {
+                        clearInterval(autoplayInterval);
+                    }
+                    function resetAutoplay() {
+                        stopAutoplay();
+                        startAutoplay();
+                    }
+
+                    startAutoplay();
+
+                    container.addEventListener('mouseenter', stopAutoplay);
+                    container.addEventListener('mouseleave', startAutoplay);
+                    container.addEventListener('touchstart', stopAutoplay, {passive: true});
+                    container.addEventListener('touchend', () => {
+                        setTimeout(startAutoplay, 3000); // Resume after 3s of no touch
+                    }, {passive: true});
+                }
 
                 let touchStartX = 0;
                 let touchEndX = 0;
 
                 track.addEventListener('touchstart', e => {
                     touchStartX = e.changedTouches[0].screenX;
+                    if (isMiniMusa) stopAutoplay();
                 }, {passive: true});
 
                 track.addEventListener('touchend', e => {
@@ -1470,14 +1601,21 @@
                     if (touchEndX < touchStartX - 50) {
                         if (currentIndex < slides.length - slidesPerView) {
                             currentIndex++;
-                            updateCarousel();
+                        } else {
+                            currentIndex = 0;
                         }
+                        updateCarousel();
                     }
                     if (touchEndX > touchStartX + 50) {
                         if (currentIndex > 0) {
                             currentIndex--;
-                            updateCarousel();
+                        } else {
+                            currentIndex = slides.length - slidesPerView;
                         }
+                        updateCarousel();
+                    }
+                    if (isMiniMusa) {
+                        setTimeout(startAutoplay, 3000);
                     }
                 }, {passive: true});
 
@@ -1496,7 +1634,7 @@
             const lightboxCaption = document.getElementById('lightbox-caption');
             
             lightboxImg.src = cardElement.querySelector('img').src;
-            lightboxCaption.textContent = cardElement.querySelector('.equipment-name').textContent;
+            lightboxCaption.textContent = cardElement.querySelector('.equipment-name') ? cardElement.querySelector('.equipment-name').textContent : '';
             
             lightbox.classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -1529,13 +1667,12 @@
 
         function setLang(lang) {
             document.body.className = `lang-${lang}`;
-            document.documentElement.lang = lang === 'hy' ? 'hy-AM' : 'en-US'; // Updates global locale for date pickers
+            document.documentElement.lang = lang === 'hy' ? 'hy-AM' : 'en-US';
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.textContent.trim() === lang.toUpperCase());
             });
             localStorage.setItem('solensPreferredLang', lang);
             
-            // Force date input locale to match selected language
             const dateInput = document.getElementById('bookingDate');
             if (dateInput) {
                 dateInput.lang = lang === 'hy' ? 'hy-AM' : 'en-US';
@@ -1569,7 +1706,6 @@
         function isArmenian() { return document.body.classList.contains('lang-hy'); }
         function say(en, hy) { return isArmenian() ? hy : en; }
         
-        // Helper to get selected studio from radio buttons
         function getSelectedStudio() {
             const checked = document.querySelector('input[name="studio"]:checked');
             return checked ? checked.value : 'MUSA';
@@ -1700,7 +1836,6 @@
         dateInput.value = yerevanDate();
         dateInput.addEventListener('change', loadAvailability);
         
-        // Listen to studio radio button changes
         document.querySelectorAll('input[name="studio"]').forEach(radio => {
             radio.addEventListener('change', loadAvailability);
         });
