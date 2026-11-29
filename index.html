@@ -900,7 +900,7 @@
                     
                     <div class="studio-grid-container">
                         <!-- MUSA Card -->
-                        <div class="studio-square-card" onclick="navigateTo('booking')">
+                        <div class="studio-square-card" onclick="navigateTo('studio-musa')">
                             <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Musa Studio" loading="lazy" decoding="async">
                             <div class="studio-card-overlay">
                                 <div class="studio-card-title">MUSA</div>
@@ -909,14 +909,14 @@
                                     <span lang="hy">1 ժամ - 12.000 դրամ</span>
                                 </div>
                                 <span class="studio-card-btn">
-                                    <span lang="en">Book MUSA</span>
-                                    <span lang="hy">Ամրագրել MUSA</span>
+                                    <span lang="en">View Details</span>
+                                    <span lang="hy">Իմանալ ավելին</span>
                                 </span>
                             </div>
                         </div>
 
                         <!-- MINI MUSA Card -->
-                        <div class="studio-square-card" onclick="navigateTo('booking')">
+                        <div class="studio-square-card" onclick="navigateTo('studio-mini-musa')">
                             <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/kids.jpg?v=1790424277" alt="Mini Musa Studio" loading="lazy" decoding="async">
                             <div class="studio-card-overlay">
                                 <div class="studio-card-title">MINI MUSA</div>
@@ -925,8 +925,8 @@
                                     <span lang="hy">1 ժամ – 10.000 դրամ</span>
                                 </div>
                                 <span class="studio-card-btn">
-                                    <span lang="en">Book MINI MUSA</span>
-                                    <span lang="hy">Ամրագրել MINI MUSA</span>
+                                    <span lang="en">View Details</span>
+                                    <span lang="hy">Իմանալ ավելին</span>
                                 </span>
                             </div>
                         </div>
@@ -996,7 +996,7 @@
             </section>
         </div>
 
-        <!-- STUDIOS PAGE -->
+        <!-- STUDIOS PAGE (Selection Grid) -->
         <div id="view-studios" class="page-view">
             <section class="content-section">
                 <div class="container">
@@ -1006,7 +1006,7 @@
                     
                     <div class="studio-grid-container">
                         <!-- MUSA Card -->
-                        <div class="studio-square-card" onclick="navigateTo('booking')">
+                        <div class="studio-square-card" onclick="navigateTo('studio-musa')">
                             <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Musa Studio" loading="lazy" decoding="async">
                             <div class="studio-card-overlay">
                                 <div class="studio-card-title">MUSA</div>
@@ -1015,14 +1015,14 @@
                                     <span lang="hy">1 ժամ - 12.000 դրամ</span>
                                 </div>
                                 <span class="studio-card-btn">
-                                    <span lang="en">Book MUSA</span>
-                                    <span lang="hy">Ամրագրել MUSA</span>
+                                    <span lang="en">View Details</span>
+                                    <span lang="hy">Իմանալ ավելին</span>
                                 </span>
                             </div>
                         </div>
 
                         <!-- MINI MUSA Card -->
-                        <div class="studio-square-card" onclick="navigateTo('booking')">
+                        <div class="studio-square-card" onclick="navigateTo('studio-mini-musa')">
                             <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/kids.jpg?v=1790424277" alt="Mini Musa Studio" loading="lazy" decoding="async">
                             <div class="studio-card-overlay">
                                 <div class="studio-card-title">MINI MUSA</div>
@@ -1031,10 +1031,104 @@
                                     <span lang="hy">1 ժամ – 10.000 դրամ</span>
                                 </div>
                                 <span class="studio-card-btn">
-                                    <span lang="en">Book MINI MUSA</span>
-                                    <span lang="hy">Ամրագրել MINI MUSA</span>
+                                    <span lang="en">View Details</span>
+                                    <span lang="hy">Իմանալ ավելին</span>
                                 </span>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- MUSA STUDIO DETAIL PAGE -->
+        <div id="view-studio-musa" class="page-view">
+            <section class="content-section">
+                <div class="container">
+                    <a href="#" onclick="navigateTo('studios'); return false;" class="btn" style="margin-bottom: 2rem; display: inline-flex;">
+                        <span lang="en">← Back to Studios</span>
+                        <span lang="hy">← Վերադառնալ Ստուդիաներ</span>
+                    </a>
+                    <h4><span lang="en">Our Spaces</span><span lang="hy">Մեր Տարածքները</span></h4>
+                    <h2>MUSA</h2>
+                    <div class="room-price" style="text-align: center; font-size: 1.2rem;">
+                        <span lang="en">1 hour – 12,000 AMD</span>
+                        <span lang="hy">1 ժամ - 12.000 դրամ</span>
+                    </div>
+                    <div class="divider"></div>
+                    
+                    <div class="about-grid" style="margin-top: 3rem;">
+                        <div class="about-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Musa Studio" class="about-img" loading="lazy" decoding="async">
+                        </div>
+                        <div class="about-text">
+                            <p>
+                                <span lang="en">The Muse is a symbol of creativity, beauty, and inspiration. This very idea inspired the name MUSA.</span>
+                                <span lang="hy">Մուսան ստեղծագործության, գեղեցկության և ներշնչանքի խորհրդանիշն է։ Հենց այս գաղափարից է ծնվել MUSA անվանումը։</span>
+                            </p>
+                            <p>
+                                <span lang="en">A spacious and stylish 120-square-meter space where every idea can turn into art and every frame can tell its own little story.</span>
+                                <span lang="hy">120 քմ ընդարձակ և ոճային տարածք, որտեղ յուրաքանչյուր գաղափար կարող է վերածվել արվեստի, իսկ յուրաքանչյուր կադր՝ փոքրիկ պատմության։</span>
+                            </p>
+                            <p>
+                                <span lang="en">Featuring a 6-meter-long cyclorama, a variety of colorful backdrops, and uniquely designed shooting areas, MUSA offers the perfect setting for commercial, individual, family, class, and group photoshoots.</span>
+                                <span lang="hy">6 մետր երկարությամբ ցիկլորաման, գունային բազմազան ֆոներն ու յուրահատուկ նկարահանման գոտիները հնարավորություն են տալիս իրականացնել գովազդային, անհատական, ընտանեկան, դասարանական և խմբային նկարահանումներ։</span>
+                            </p>
+                            <p>
+                                <span lang="en">MUSA is designed for those who love to express their style, explore their creativity, and bring their vision to life.</span>
+                                <span lang="hy">MUSA-ն ստեղծված է նրանց համար, ովքեր սիրում են արտահայտել իրենց ոճը։</span>
+                            </p>
+                            <a href="#" onclick="navigateTo('booking'); return false;" class="btn btn-accent" style="margin-top: 1.5rem;">
+                                <span lang="en">Book MUSA</span>
+                                <span lang="hy">Ամրագրել MUSA</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- MINI MUSA STUDIO DETAIL PAGE -->
+        <div id="view-studio-mini-musa" class="page-view">
+            <section class="content-section">
+                <div class="container">
+                    <a href="#" onclick="navigateTo('studios'); return false;" class="btn" style="margin-bottom: 2rem; display: inline-flex;">
+                        <span lang="en">← Back to Studios</span>
+                        <span lang="hy">← Վերադառնալ Ստուդիաներ</span>
+                    </a>
+                    <h4><span lang="en">Our Spaces</span><span lang="hy">Մեր Տարածքները</span></h4>
+                    <h2>MINI MUSA</h2>
+                    <div class="room-price" style="text-align: center; font-size: 1.2rem;">
+                        <span lang="en">1 hour – 10,000 AMD</span>
+                        <span lang="hy">1 ժամ – 10.000 դրամ</span>
+                    </div>
+                    <div class="divider"></div>
+                    
+                    <div class="about-grid" style="margin-top: 3rem;">
+                        <div class="about-img-wrapper">
+                            <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/kids.jpg?v=1790424277" alt="Mini Musa Studio" class="about-img" loading="lazy" decoding="async">
+                        </div>
+                        <div class="about-text">
+                            <p>
+                                <span lang="en">Inspired by the magic of childhood, creativity, and the beauty of little moments, MINI MUSA is a space where the warmest memories come to life.</span>
+                                <span lang="hy">Ոգեշնչված մանկական հեքիաթով, ստեղծագործությամբ և փոքրիկ պահերի գեղեցկությամբ՝ MINI MUSA-ն տարածք է, որտեղ ծնվում են ամենաջերմ հիշողությունները։</span>
+                            </p>
+                            <p>
+                                <span lang="en">A cozy and welcoming 60-square-meter space, designed to capture children’s smiles, genuine emotions, and beautiful family moments.</span>
+                                <span lang="hy">60 քմ հարմարավետ և ջերմ տարածք՝ ստեղծված երեխաների ժպիտները, անկեղծ հույզերն ու ընտանեկան գեղեցիկ պահերը լուսանկարներում պահպանելու համար։</span>
+                            </p>
+                            <p>
+                                <span lang="en">The studio features a small cyclorama, thoughtfully designed photoshoot areas, and a wide selection of props for children, making every photoshoot more fun and creative.</span>
+                                <span lang="hy">Սրահն ունի փոքր ցիկլորամա, ձևավորված նկարահանման տարբեր գոտիներ և երեխաների համար նախատեսված բազմազան ռեկվիզիտներ, որոնք յուրաքանչյուր ֆոտոսեսիա դարձնում են ավելի հետաքրքիր ու ստեղծագործական։</span>
+                            </p>
+                            <p>
+                                <span lang="en">The space is ideal for children’s, newborn, and family photoshoots.</span>
+                                <span lang="hy">Տարածքը հիանալի է մանկական, նորածնային, ընտանեկան նկարահանումների համար։</span>
+                            </p>
+                            <a href="#" onclick="navigateTo('booking'); return false;" class="btn btn-accent" style="margin-top: 1.5rem;">
+                                <span lang="en">Book MINI MUSA</span>
+                                <span lang="hy">Ամրագրել MINI MUSA</span>
+                            </a>
                         </div>
                     </div>
                 </div>
