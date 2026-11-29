@@ -271,7 +271,7 @@
             margin-top: 2rem;
         }
 
-        /* --- STUDIO SELECTION CARDS --- */
+        /* --- STUDIO SELECTION CARDS (Booking Form) --- */
         .studio-selection-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -324,6 +324,98 @@
             font-size: 0.9rem;
             font-weight: 600;
             color: var(--text-heading);
+        }
+
+        /* --- STUDIO SQUARE CARD GRID (New Layout) --- */
+        .studio-grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .studio-square-card {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+            background-color: var(--bg-cream);
+        }
+
+        .studio-square-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .studio-square-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .studio-square-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .studio-card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            color: #ffffff;
+        }
+
+        .studio-card-title {
+            font-family: var(--font-sans);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .studio-card-price {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ffffff;
+            opacity: 0.9;
+        }
+
+        .studio-card-btn {
+            margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.7rem 1.5rem;
+            background: #ffffff;
+            color: var(--text-heading);
+            text-decoration: none;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-radius: 4px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            width: fit-content;
+        }
+
+        .studio-square-card:hover .studio-card-btn {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* --- CAROUSEL STYLES --- */
@@ -680,6 +772,16 @@
             
             .contact-wrapper { flex-direction: column; gap: 2rem; }
             .contact-text { text-align: center; }
+
+            .studio-grid-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                max-width: 400px;
+            }
+            .studio-card-btn {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         @media (max-width: 600px) {
@@ -795,63 +897,37 @@
                     <h4><span lang="en">Our Spaces</span><span lang="hy">Մեր Տարածքները</span></h4>
                     <h2><span lang="en">The Studios</span><span lang="hy">Ստուդիաները</span></h2>
                     <div class="divider"></div>
-                    <div class="rooms-container">
-                        <div class="room-item">
-                            <div class="room-img-wrapper">
-                                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Musa Studio" class="room-img" loading="lazy" decoding="async">
-                            </div>
-                            <div class="room-text">
-                                <h3>MUSA</h3>
-                                <div class="room-price">
+                    
+                    <div class="studio-grid-container">
+                        <!-- MUSA Card -->
+                        <div class="studio-square-card" onclick="navigateTo('booking')">
+                            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Musa Studio" loading="lazy" decoding="async">
+                            <div class="studio-card-overlay">
+                                <div class="studio-card-title">MUSA</div>
+                                <div class="studio-card-price">
                                     <span lang="en">1 hour – 12,000 AMD</span>
                                     <span lang="hy">1 ժամ - 12.000 դրամ</span>
                                 </div>
-                                <p class="room-desc">
-                                    <span lang="en">The Muse is a symbol of creativity, beauty, and inspiration. This very idea inspired the name MUSA.</span>
-                                    <span lang="hy">Մուսան ստեղծագործության, գեղեցկության և ներշնչանքի խորհրդանիշն է։ Հենց այս գաղափարից է ծնվել MUSA անվանումը։</span>
-                                </p>
-                                <p class="room-desc">
-                                    <span lang="en">A spacious and stylish 120-square-meter space where every idea can turn into art and every frame can tell its own little story.</span>
-                                    <span lang="hy">120 քմ ընդարձակ և ոճային տարածք, որտեղ յուրաքանչյուր գաղափար կարող է վերածվել արվեստի, իսկ յուրաքանչյուր կադր՝ փոքրիկ պատմության։</span>
-                                </p>
-                                <p class="room-desc">
-                                    <span lang="en">Featuring a 6-meter-long cyclorama, a variety of colorful backdrops, and uniquely designed shooting areas, MUSA offers the perfect setting for commercial, individual, family, class, and group photoshoots.</span>
-                                    <span lang="hy">6 մետր երկարությամբ ցիկլորաման, գունային բազմազան ֆոներն ու յուրահատուկ նկարահանման գոտիները հնարավորություն են տալիս իրականացնել գովազդային, անհատական, ընտանեկան, դասարանական և խմբային նկարահանումներ։</span>
-                                </p>
-                                <p class="room-desc">
-                                    <span lang="en">MUSA is designed for those who love to express their style, explore their creativity, and bring their vision to life.</span>
-                                    <span lang="hy">MUSA-ն ստեղծված է նրանց համար, ովքեր սիրում են արտահայտել իրենց ոճը։</span>
-                                </p>
-                                <a href="#" onclick="navigateTo('booking'); return false;" class="btn btn-accent"><span lang="en">Book MUSA</span><span lang="hy">Ամրագրել MUSA</span></a>
+                                <span class="studio-card-btn">
+                                    <span lang="en">Book MUSA</span>
+                                    <span lang="hy">Ամրագրել MUSA</span>
+                                </span>
                             </div>
                         </div>
-                        <div class="room-item reverse">
-                            <div class="room-img-wrapper">
-                                <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/kids.jpg?v=1790424277" alt="Mini Musa Studio" class="room-img" loading="lazy" decoding="async">
-                            </div>
-                            <div class="room-text">
-                                <h3>MINI MUSA</h3>
-                                <div class="room-price">
+
+                        <!-- MINI MUSA Card -->
+                        <div class="studio-square-card" onclick="navigateTo('booking')">
+                            <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/kids.jpg?v=1790424277" alt="Mini Musa Studio" loading="lazy" decoding="async">
+                            <div class="studio-card-overlay">
+                                <div class="studio-card-title">MINI MUSA</div>
+                                <div class="studio-card-price">
                                     <span lang="en">1 hour – 10,000 AMD</span>
                                     <span lang="hy">1 ժամ – 10.000 դրամ</span>
                                 </div>
-                                <p class="room-desc">
-                                    <span lang="en">Inspired by the magic of childhood, creativity, and the beauty of little moments, MINI MUSA is a space where the warmest memories come to life.</span>
-                                    <span lang="hy">Ոգեշնչված մանկական հեքիաթով, ստեղծագործությամբ և փոքրիկ պահերի գեղեցկությամբ՝ MINI MUSA-ն տարածք է, որտեղ ծնվում են ամենաջերմ հիշողությունները։</span>
-                                </p>
-                                <p class="room-desc">
-                                    <span lang="en">A cozy and welcoming 60-square-meter space, designed to capture children’s smiles, genuine emotions, and beautiful family moments.</span>
-                                    <span lang="hy">60 քմ հարմարավետ և ջերմ տարածք՝ ստեղծված երեխաների ժպիտները, անկեղծ հույզերն ու ընտանեկան գեղեցիկ պահերը լուսանկարներում պահպանելու համար։</span>
-                                </p>
-                                <p class="room-desc">
-                                    <span lang="en">The studio features a small cyclorama, thoughtfully designed photoshoot areas, and a wide selection of props for children, making every photoshoot more fun and creative.</span>
-                                    <span lang="hy">Սրահն ունի փոքր ցիկլորամա, ձևավորված նկարահանման տարբեր գոտիներ և երեխաների համար նախատեսված բազմազան ռեկվիզիտներ, որոնք յուրաքանչյուր ֆոտոսեսիա դարձնում են ավելի հետաքրքիր ու ստեղծագործական։</span>
-                                </p>
-                                <p class="room-desc">
-                                    <span lang="en">The space is ideal for children’s, newborn, and family photoshoots.</span>
-                                    <span lang="hy">Տարածքը հիանալի է մանկական, նորածնային, ընտանեկան նկարահանումների համար։</span>
-                                </p>
-                                <a href="#" onclick="navigateTo('booking'); return false;" class="btn btn-accent"><span lang="en">Book MINI MUSA</span><span lang="hy">Ամրագրել MINI MUSA</span></a>
+                                <span class="studio-card-btn">
+                                    <span lang="en">Book MINI MUSA</span>
+                                    <span lang="hy">Ամրագրել MINI MUSA</span>
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -927,63 +1003,37 @@
                     <h4><span lang="en">Our Spaces</span><span lang="hy">Մեր Տարածքները</span></h4>
                     <h2><span lang="en">The Studios</span><span lang="hy">Ստուդիաները</span></h2>
                     <div class="divider"></div>
-                    <div class="rooms-container">
-                        <div class="room-item">
-                            <div class="room-img-wrapper">
-                                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Musa Studio" class="room-img" loading="lazy" decoding="async">
-                            </div>
-                            <div class="room-text">
-                                <h3>MUSA</h3>
-                                <div class="room-price">
+                    
+                    <div class="studio-grid-container">
+                        <!-- MUSA Card -->
+                        <div class="studio-square-card" onclick="navigateTo('booking')">
+                            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Musa Studio" loading="lazy" decoding="async">
+                            <div class="studio-card-overlay">
+                                <div class="studio-card-title">MUSA</div>
+                                <div class="studio-card-price">
                                     <span lang="en">1 hour – 12,000 AMD</span>
                                     <span lang="hy">1 ժամ - 12.000 դրամ</span>
                                 </div>
-                                <p class="room-desc">
-                                    <span lang="en">The Muse is a symbol of creativity, beauty, and inspiration. This very idea inspired the name MUSA.</span>
-                                    <span lang="hy">Մուսան ստեղծագործության, գեղեցկության և ներշնչանքի խորհրդանիշն է։ Հենց այս գաղափարից է ծնվել MUSA անվանումը։</span>
-                                </p>
-                                <p class="room-desc">
-                                    <span lang="en">A spacious and stylish 120-square-meter space where every idea can turn into art and every frame can tell its own little story.</span>
-                                    <span lang="hy">120 քմ ընդարձակ և ոճային տարածք, որտեղ յուրաքանչյուր գաղափար կարող է վերածվել արվեստի, իսկ յուրաքանչյուր կադր՝ փոքրիկ պատմության։</span>
-                                </p>
-                                <p class="room-desc">
-                                    <span lang="en">Featuring a 6-meter-long cyclorama, a variety of colorful backdrops, and uniquely designed shooting areas, MUSA offers the perfect setting for commercial, individual, family, class, and group photoshoots.</span>
-                                    <span lang="hy">6 մետր երկարությամբ ցիկլորաման, գունային բազմազան ֆոներն ու յուրահատուկ նկարահանման գոտիները հնարավորություն են տալիս իրականացնել գովազդային, անհատական, ընտանեկան, դասարանական և խմբային նկարահանումներ։</span>
-                                </p>
-                                <p class="room-desc">
-                                    <span lang="en">MUSA is designed for those who love to express their style, explore their creativity, and bring their vision to life.</span>
-                                    <span lang="hy">MUSA-ն ստեղծված է նրանց համար, ովքեր սիրում են արտահայտել իրենց ոճը։</span>
-                                </p>
-                                <a href="#" onclick="navigateTo('booking'); return false;" class="btn btn-accent"><span lang="en">Book MUSA</span><span lang="hy">Ամրագրել MUSA</span></a>
+                                <span class="studio-card-btn">
+                                    <span lang="en">Book MUSA</span>
+                                    <span lang="hy">Ամրագրել MUSA</span>
+                                </span>
                             </div>
                         </div>
-                        <div class="room-item reverse">
-                            <div class="room-img-wrapper">
-                                <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/kids.jpg?v=1790424277" alt="Mini Musa Studio" class="room-img" loading="lazy" decoding="async">
-                            </div>
-                            <div class="room-text">
-                                <h3>MINI MUSA</h3>
-                                <div class="room-price">
+
+                        <!-- MINI MUSA Card -->
+                        <div class="studio-square-card" onclick="navigateTo('booking')">
+                            <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/kids.jpg?v=1790424277" alt="Mini Musa Studio" loading="lazy" decoding="async">
+                            <div class="studio-card-overlay">
+                                <div class="studio-card-title">MINI MUSA</div>
+                                <div class="studio-card-price">
                                     <span lang="en">1 hour – 10,000 AMD</span>
                                     <span lang="hy">1 ժամ – 10.000 դրամ</span>
                                 </div>
-                                <p class="room-desc">
-                                    <span lang="en">Inspired by the magic of childhood, creativity, and the beauty of little moments, MINI MUSA is a space where the warmest memories come to life.</span>
-                                    <span lang="hy">Ոգեշնչված մանկական հեքիաթով, ստեղծագործությամբ և փոքրիկ պահերի գեղեցկությամբ՝ MINI MUSA-ն տարածք է, որտեղ ծնվում են ամենաջերմ հիշողությունները։</span>
-                                </p>
-                                <p class="room-desc">
-                                    <span lang="en">A cozy and welcoming 60-square-meter space, designed to capture children’s smiles, genuine emotions, and beautiful family moments.</span>
-                                    <span lang="hy">60 քմ հարմարավետ և ջերմ տարածք՝ ստեղծված երեխաների ժպիտները, անկեղծ հույզերն ու ընտանեկան գեղեցիկ պահերը լուսանկարներում պահպանելու համար։</span>
-                                </p>
-                                <p class="room-desc">
-                                    <span lang="en">The studio features a small cyclorama, thoughtfully designed photoshoot areas, and a wide selection of props for children, making every photoshoot more fun and creative.</span>
-                                    <span lang="hy">Սրահն ունի փոքր ցիկլորամա, ձևավորված նկարահանման տարբեր գոտիներ և երեխաների համար նախատեսված բազմազան ռեկվիզիտներ, որոնք յուրաքանչյուր ֆոտոսեսիա դարձնում են ավելի հետաքրքիր ու ստեղծագործական։</span>
-                                </p>
-                                <p class="room-desc">
-                                    <span lang="en">The space is ideal for children’s, newborn, and family photoshoots.</span>
-                                    <span lang="hy">Տարածքը հիանալի է մանկական, նորածնային, ընտանեկան նկարահանումների համար։</span>
-                                </p>
-                                <a href="#" onclick="navigateTo('booking'); return false;" class="btn btn-accent"><span lang="en">Book MINI MUSA</span><span lang="hy">Ամրագրել MINI MUSA</span></a>
+                                <span class="studio-card-btn">
+                                    <span lang="en">Book MINI MUSA</span>
+                                    <span lang="hy">Ամրագրել MINI MUSA</span>
+                                </span>
                             </div>
                         </div>
                     </div>
