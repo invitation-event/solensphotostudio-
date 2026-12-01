@@ -1016,7 +1016,7 @@
                     
                     <div class="studio-grid-container">
                         <div class="studio-square-card" onclick="navigateTo('studio-musa')">
-                            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Musa Studio" loading="lazy" decoding="async">
+                            <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/4db7670e-28d5-4666-8ab2-7fc38b3bb16e.jpg?v=1796150485" alt="Musa Studio" loading="lazy" decoding="async">
                             <div class="studio-card-overlay">
                                 <div class="studio-card-title">MUSA</div>
                                 <div class="studio-card-price">
@@ -1119,7 +1119,7 @@
                     
                     <div class="studio-grid-container">
                         <div class="studio-square-card" onclick="navigateTo('studio-musa')">
-                            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Musa Studio" loading="lazy" decoding="async">
+                            <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/4db7670e-28d5-4666-8ab2-7fc38b3bb16e.jpg?v=1796150485" alt="Musa Studio" loading="lazy" decoding="async">
                             <div class="studio-card-overlay">
                                 <div class="studio-card-title">MUSA</div>
                                 <div class="studio-card-price">
@@ -1166,7 +1166,7 @@
                     
                     <div class="about-grid" style="margin-top: 3rem;">
                         <div class="about-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Musa Studio" class="about-img" loading="lazy" decoding="async">
+                            <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/4db7670e-28d5-4666-8ab2-7fc38b3bb16e.jpg?v=1796150485" alt="Musa Studio" class="about-img" loading="lazy" decoding="async">
                         </div>
                         <div class="about-text">
                             <p>
@@ -1547,8 +1547,6 @@
                 const dotsNav = container.querySelector('.carousel-dots');
                 
                 let currentIndex = 0;
-                let autoplayInterval = null;
-                const isMiniMusa = track.classList.contains('mini-musa-gallery-track');
 
                 function getSlidesPerView(currentTrack) {
                     if (currentTrack && currentTrack.classList.contains('mini-musa-gallery-track')) {
@@ -1577,7 +1575,6 @@
                                     currentIndex = slides.length - slidesPerView;
                                 }
                                 updateCarousel();
-                                if (isMiniMusa) resetAutoplay();
                             });
                             dotsNav.appendChild(dot);
                         }
@@ -1598,7 +1595,7 @@
                     if (currentIndex < slides.length - slidesPerView) {
                         currentIndex++;
                     } else {
-                        currentIndex = 0; // Loop back to start for autoplay
+                        currentIndex = 0;
                     }
                     updateCarousel();
                 }
@@ -1607,46 +1604,17 @@
                     if (currentIndex > 0) {
                         currentIndex--;
                     } else {
-                        currentIndex = slides.length - getSlidesPerView(track); // Loop to end
+                        currentIndex = slides.length - getSlidesPerView(track);
                     }
                     updateCarousel();
                 }
 
                 if (nextBtn) {
-                    nextBtn.addEventListener('click', () => {
-                        nextSlide();
-                        if (isMiniMusa) resetAutoplay();
-                    });
+                    nextBtn.addEventListener('click', nextSlide);
                 }
 
                 if (prevBtn) {
-                    prevBtn.addEventListener('click', () => {
-                        prevSlide();
-                        if (isMiniMusa) resetAutoplay();
-                    });
-                }
-
-                // Autoplay specifically for Mini Musa Gallery
-                if (isMiniMusa) {
-                    function startAutoplay() {
-                        autoplayInterval = setInterval(nextSlide, 4500); // 4.5 seconds
-                    }
-                    function stopAutoplay() {
-                        clearInterval(autoplayInterval);
-                    }
-                    function resetAutoplay() {
-                        stopAutoplay();
-                        startAutoplay();
-                    }
-
-                    startAutoplay();
-
-                    container.addEventListener('mouseenter', stopAutoplay);
-                    container.addEventListener('mouseleave', startAutoplay);
-                    container.addEventListener('touchstart', stopAutoplay, {passive: true});
-                    container.addEventListener('touchend', () => {
-                        setTimeout(startAutoplay, 3000); // Resume after 3s of no touch
-                    }, {passive: true});
+                    prevBtn.addEventListener('click', prevSlide);
                 }
 
                 let touchStartX = 0;
@@ -1654,7 +1622,6 @@
 
                 track.addEventListener('touchstart', e => {
                     touchStartX = e.changedTouches[0].screenX;
-                    if (isMiniMusa) stopAutoplay();
                 }, {passive: true});
 
                 track.addEventListener('touchend', e => {
@@ -1675,9 +1642,6 @@
                             currentIndex = slides.length - slidesPerView;
                         }
                         updateCarousel();
-                    }
-                    if (isMiniMusa) {
-                        setTimeout(startAutoplay, 3000);
                     }
                 }, {passive: true});
 
