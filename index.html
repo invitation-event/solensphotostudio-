@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hy-AM">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -784,15 +784,15 @@
 
         /* Hero Button Specific Styling */
         .hero .btn.hero-book-btn {
-            margin-top: 2rem;
-            background-color: #000000;
+            margin-top: 3.5rem;
+            background-color: #333333;
             color: #ffffff;
-            border: 1px solid #000000;
+            border: 1px solid #333333;
         }
         .hero .btn.hero-book-btn:hover {
-            background-color: #222222;
+            background-color: #81976a;
             color: #ffffff;
-            border-color: #222222;
+            border-color: #81976a;
         }
 
         section.content-section { padding: 6rem 0; }
@@ -930,7 +930,7 @@
         }
     </style>
 </head>
-<body class="lang-en">
+<body class="lang-hy">
 
     <header id="header">
         <a href="#" onclick="navigateTo('home'); return false;" class="logo-lockup">
@@ -948,8 +948,8 @@
             <li><a href="#" onclick="navigateTo('equipment'); return false;" class="nav-link"><span lang="en">Equipment</span><span lang="hy">Տեխնիկա</span></a></li>
             <li><a href="#" onclick="navigateTo('booking'); return false;" class="nav-link"><span lang="en">Book</span><span lang="hy">Ամրագրել</span></a></li>
             <li class="lang-toggle">
-                <button class="lang-btn active" onclick="setLang('en')" aria-label="Switch to English">EN</button>
-                <button class="lang-btn" onclick="setLang('hy')" aria-label="Switch to Armenian">HY</button>
+                <button class="lang-btn" onclick="setLang('en')" aria-label="Switch to English">EN</button>
+                <button class="lang-btn active" onclick="setLang('hy')" aria-label="Switch to Armenian">HY</button>
             </li>
         </ul>
     </header>
@@ -962,8 +962,8 @@
         <a href="#" onclick="navigateTo('equipment'); toggleMenu(); return false;" class="mobile-nav-link"><span lang="en">Equipment</span><span lang="hy">Տեխնիկա</span></a>
         <a href="#" onclick="navigateTo('booking'); toggleMenu(); return false;" class="mobile-nav-link"><span lang="en">Book a Studio</span><span lang="hy">Ամրագրել</span></a>
         <div class="lang-toggle" style="border: none; margin-top: 2rem;">
-            <button class="lang-btn active" onclick="setLang('en')">EN</button>
-            <button class="lang-btn" onclick="setLang('hy')">HY</button>
+            <button class="lang-btn" onclick="setLang('en')">EN</button>
+            <button class="lang-btn active" onclick="setLang('hy')">HY</button>
         </div>
     </div>
 
@@ -1237,7 +1237,7 @@
                                 </li>
                                 <li class="carousel-slide">
                                     <div class="equipment-card" onclick="openLightbox(this)">
-                                        <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/0d15306d-fc03-4eae-a81f-8363ef519617.jpg?v=1796150486" alt="Musa Studio Gallery" loading="lazy">
+                                        <img src="https://cdn.shopify.com/s/files/1/0840/3871/3600/files/c01fcfe7-7e48-474c-9ae7-bfa91626e985_9fc6f2c4-7e28-44a6-a417-dad947c008bc.jpg?v=1796411065" alt="Musa Studio Gallery" loading="lazy" style="transform: rotate(0deg); object-fit: contain;">
                                     </div>
                                 </li>
                                 <li class="carousel-slide">
@@ -1529,53 +1529,7 @@
             { src: "https://cdn.shopify.com/s/files/1/0840/3871/3600/files/fce857ef-11ef-4a71-8d52-c399892ea78d.jpg?v=1794837383", name: "GOBO Godox" },
             { src: "https://cdn.shopify.com/s/files/1/0840/3871/3600/files/14bae9a9-949f-484a-832c-8fec72107380.jpg?v=1794837386", name: "Snow machine" },
             { src: "https://cdn.shopify.com/s/files/1/0840/3871/3600/files/920443c0-2cfe-4381-be2b-49cab25f4ff5.jpg?v=1794837784", name: "Projector UMIIO" },
-            { src: "https://cdn.shopify.com/s/files/1/0840/3871/3600/files/6d66ceab-74eb-470e-8113-5aebd4ef61bf.jpg?v=1794837664", name: "Smoke machine" },
-            { src: "https://cdn.shopify.com/s/files/1/0840/3871/3600/files/519a639e-3f83-4960-a961-3e050c3b7022.png?v=1794837389", name: "Studio Fan" }
-        ];
-
-        function renderCarousels() {
-            document.querySelectorAll('.equipment-track').forEach(track => {
-                track.innerHTML = '';
-                equipmentData.forEach(item => {
-                    const li = document.createElement('li');
-                    li.className = 'carousel-slide';
-                    li.innerHTML = `
-                        <div class="equipment-card" onclick="openLightbox(this)">
-                            <img src="${item.src}" alt="${item.name}" loading="lazy">
-                            <span class="equipment-name">${item.name}</span>
-                        </div>
-                    `;
-                    track.appendChild(li);
-                });
-            });
-        }
-
-        function initCarousels() {
-            document.querySelectorAll('.carousel-container').forEach(container => {
-                const track = container.querySelector('.carousel-track');
-                if (!track) return;
-                const slides = Array.from(track.children);
-                const nextBtn = container.querySelector('.next-btn');
-                const prevBtn = container.querySelector('.prev-btn');
-                const dotsNav = container.querySelector('.carousel-dots');
-                
-                let currentIndex = 0;
-
-                function getSlidesPerView(currentTrack) {
-                    if (currentTrack && currentTrack.classList.contains('mini-musa-gallery-track')) {
-                        return 1;
-                    }
-                    if (window.innerWidth <= 600) return 2;
-                    if (window.innerWidth <= 900) return 4;
-                    return 8;
-                }
-
-                function updateCarousel() {
-                    const slidesPerView = getSlidesPerView(track);
-                    const slideWidth = slides[0].getBoundingClientRect().width;
-                    track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
-                    
-                    const pages = Math.ceil(slides.length / slidesPerView);
+            { src: "https://cdn.shopify.com/s/files/1/0840/3871/3600/files/6d66ceab-74eb-470 / slidesPerView);
                     if (dotsNav) {
                         dotsNav.innerHTML = '';
                         for (let i = 0; i < pages; i++) {
@@ -1718,7 +1672,7 @@
             }
         }
 
-        setLang(localStorage.getItem('solensPreferredLang') || 'en');
+        setLang(localStorage.getItem('solensPreferredLang') || 'hy');
         const initialPage = location.hash.replace('#', '') || 'home';
         navigateTo(initialPage);
 
@@ -1787,109 +1741,7 @@
                 const time = `${String(h).padStart(2, '0')}:00`;
                 const start = new Date(timeISO(dateInput.value, time));
                 const end = new Date(start.getTime() + 60 * 60 * 1000);
-                const available = isFree(start.getTime(), end.getTime());
-                const past = start.getTime() <= Date.now();
-
-                const button = document.createElement('button');
-                button.type = 'button';
-                button.className = 'hour-slot';
-
-                if (!available || past) {
-                    button.classList.add('busy');
-                    button.disabled = true;
-                    button.textContent = time + ' · ' + say('Booked', 'Զբաղված');
-                } else {
-                    button.textContent = time + ' · ' + say('Free', 'Ազատ');
-                    button.addEventListener('click', () => {
-                        selectedStart = time;
-                        document.querySelectorAll('.hour-slot').forEach(el => el.classList.remove('selected'));
-                        button.classList.add('selected');
-                        renderDurations();
-                    });
-                }
-                hoursGrid.appendChild(button);
-            }
-        }
-
-        function renderDurations() {
-            clearDuration();
-            if (!selectedStart) return;
-
-            const start = new Date(timeISO(dateInput.value, selectedStart));
-            const options = [];
-
-            for (let hours = 1; hours <= 14; hours++) {
-                const end = new Date(start.getTime() + hours * 3600000);
-                if (end.getTime() > new Date(timeISO(dateInput.value, '24:00')).getTime()) break;
-                if (!isFree(start.getTime(), end.getTime())) break;
-                options.push(hours);
-            }
-
-            options.forEach(hours => {
-                const option = document.createElement('option');
-                option.value = hours;
-                option.textContent = say(`${hours} hour${hours > 1 ? 's' : ''}`, `${hours} ժամ`);
-                durationSelect.appendChild(option);
-            });
-
-            durationSelect.disabled = options.length === 0;
-            if (options.length === 0) {
-                summary.textContent = say('No consecutive available hours.', 'Հաջորդական ազատ ժամեր չկան։');
-            }
-        }
-
-        function updateSummary() {
-            const hours = Number(durationSelect.value);
-            if (!hours || !selectedStart) {
-                summary.textContent = '';
-                return;
-            }
-            const endHour = Number(selectedStart.slice(0, 2)) + hours;
-            const endTime = `${String(endHour).padStart(2, '0')}:00`;
-            summary.textContent = say('Start: ', 'Սկիզբ՝ ') + selectedStart + ' | ' + say('End: ', 'Ավարտ՝ ') + endTime + ' | ' + say('Total: ', 'Ընդամենը՝ ') + money(hours);
-        }
-
-        durationSelect.addEventListener('change', updateSummary);
-
-        async function loadAvailability() {
-            if (!dateInput.value) return;
-            loadingAvailability = true;
-            selectedStart = null;
-            clearDuration();
-            hoursGrid.textContent = say('Loading availability...', 'Բեռնվում են ժամերը...');
-
-            const studio = getSelectedStudio();
-            const { data, error } = await supabaseClient.rpc('get_studio_availability', { p_date: dateInput.value, p_studio: studio });
-            loadingAvailability = false;
-
-            if (error) {
-                hoursGrid.textContent = say('Could not load availability. Please try again.', 'Չհաջողվեց բեռնել ժամերը։ Փորձեք կրկին։');
-                console.error(error);
-                return;
-            }
-            bookedIntervals = data || [];
-            renderHours();
-        }
-
-        dateInput.min = yerevanDate();
-        dateInput.value = yerevanDate();
-        dateInput.addEventListener('change', loadAvailability);
-        
-        document.querySelectorAll('input[name="studio"]').forEach(radio => {
-            radio.addEventListener('change', loadAvailability);
-        });
-
-        bookingForm.addEventListener('submit', async event => {
-            event.preventDefault();
-            if (loadingAvailability) return;
-
-            const name = document.getElementById('customerName').value.trim();
-            const phone = document.getElementById('customerPhone').value.trim();
-            const studio = getSelectedStudio();
-            const hours = Number(durationSelect.value);
-
-            if (!selectedStart || !hours || !name || !phone) {
-                message.textContent = say('Please complete all fields and select your hours.', 'Խնդրում ենք լրացնել բոլոր դաշտերը և ընտրել ժամերը։');
+                const available = isFree(start.getTime(), end.getTime ժամերը։');
                 message.style.color = '#bd7777';
                 return;
             }
